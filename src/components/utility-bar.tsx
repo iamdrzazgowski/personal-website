@@ -32,7 +32,7 @@ export default function UtilityBar() {
     }, []);
 
     return (
-        <header className='flex items-center justify-between border-b border-border py-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground'>
+        <header className='utility-bar flex items-center justify-between border-b border-border py-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground'>
             <span>Portfolio / {clock?.year ?? '—'}</span>
             <div className='flex items-center gap-4'>
                 <span className='hidden items-center gap-2 md:flex'>

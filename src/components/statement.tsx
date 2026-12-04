@@ -8,12 +8,16 @@ export default function Statement({ index }: StatementProps) {
     return (
         <Section index={index} label='About'>
             <div className='flex flex-col gap-10 md:flex-row md:items-start md:justify-between md:gap-16'>
-                <h2 className='reveal font-display font-medium uppercase text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[0.95] tracking-[-0.03em] md:max-w-[62%]'>
-                    Building complete web
-                    <br />
-                    applications, from UI
-                    <br />
-                    to API and database.
+                <h2 className='font-display font-medium uppercase text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[0.95] tracking-[-0.03em] md:max-w-[62%]'>
+                    <span className='reveal-line'>
+                        <span>Building complete web</span>
+                    </span>
+                    <span className='reveal-line'>
+                        <span>applications, from UI</span>
+                    </span>
+                    <span className='reveal-line'>
+                        <span>to API and database.</span>
+                    </span>
                 </h2>
 
                 <div className='reveal flex flex-col gap-4 pt-1 md:max-w-70'>

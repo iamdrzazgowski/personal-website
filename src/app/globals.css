@@ -73,6 +73,8 @@ body::before {
   z-index: -1;
   pointer-events: none;
 
+  animation: intro-grid-in 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+
   background-image:
     repeating-linear-gradient(
       to right,
@@ -104,6 +106,8 @@ body::after {
 
   z-index: -1;
   pointer-events: none;
+
+  animation: intro-grid-in 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 
   background-color: color-mix(
     in srgb,
@@ -180,11 +184,107 @@ html {
   margin-inline: auto;
 }
 
+/* =========================================================
+   PAGE ENTRANCE
+   ========================================================= */
+
+@keyframes intro-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-line-up {
+  from {
+    transform: translateY(115%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-grid-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes intro-bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.utility-bar {
+  animation: intro-bar-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.hero-meta {
+  animation: intro-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+}
+
+.hero-line > span {
+  display: block;
+  transform-origin: 0 100%;
+  animation: intro-line-up 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-line:nth-child(1) > span {
+  animation-delay: 0.18s;
+}
+
+.hero-line:nth-child(2) > span {
+  animation-delay: 0.3s;
+}
+
+.hero-copy {
+  animation: intro-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+.hero-link {
+  animation: intro-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.1em;
+  margin-block: -0.1em;
+}
+
+.reveal-line > span {
+  display: block;
+  transform-origin: 0 100%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
