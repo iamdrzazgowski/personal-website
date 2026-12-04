@@ -1,7 +1,3 @@
-// client-localstorage-schema + js-cache-storage:
-// versioned key, minimal payload (theme string only), and try/catch
-// because localStorage throws in private browsing / quota / disabled.
-
 export type Theme = 'light' | 'dark';
 
 const THEME_KEY = 'theme:v1';
@@ -21,9 +17,7 @@ export function getStoredTheme(): Theme | null {
 export function setStoredTheme(theme: Theme): void {
     try {
         window.localStorage.setItem(THEME_KEY, theme);
-    } catch {
-        // Ignore: private browsing, quota exceeded, or disabled storage.
-    }
+    } catch {}
 }
 
 export function applyTheme(theme: Theme): void {

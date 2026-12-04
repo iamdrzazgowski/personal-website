@@ -25,7 +25,6 @@ export default function Home() {
                 <Hero />
                 <Statement index={statementIndex} />
                 <Stack index={stackIndex} />
-                {/* rendering-conditional-render: explicit ternary instead of &&. */}
                 {hasExperience && experienceIndex !== null ? (
                     <Experience index={experienceIndex} />
                 ) : null}

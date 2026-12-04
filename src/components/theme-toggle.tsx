@@ -22,8 +22,6 @@ export default function ThemeToggle() {
     }, []);
 
     const toggle = () => {
-        // rerender-move-effect-to-event: DOM + storage writes happen in the
-        // event handler instead of a useEffect subscribed to `theme`.
         const next: Theme = theme === 'dark' ? 'light' : 'dark';
         setTheme(next);
         applyTheme(next);

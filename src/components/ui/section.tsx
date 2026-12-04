@@ -16,14 +16,8 @@ export default function Section({ index, label, children }: SectionProps) {
 
     useGSAP(
         () => {
-            // async-cheap-condition-before-await: check the cheap sync guard
-            // before loading gsap over the network.
             if (prefersReducedMotion()) return;
 
-            // bundle-dynamic-imports + bundle-conditional: gsap + ScrollTrigger
-            // (~100KB) load on demand for scroll reveals instead of bloating the
-            // initial bundle. Hero keeps a static import because its animation
-            // runs immediately on first paint.
             let cancelled = false;
             let ctx: { revert: () => void } | undefined;
 

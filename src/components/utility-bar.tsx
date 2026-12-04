@@ -8,8 +8,6 @@ interface Clock {
     year: number;
 }
 
-// js-cache-function-results: Intl.DateTimeFormat construction is expensive;
-// hoist to module level instead of rebuilding it on every tick.
 const warsawTimeFormatter = new Intl.DateTimeFormat('en-GB', {
     hour: '2-digit',
     minute: '2-digit',

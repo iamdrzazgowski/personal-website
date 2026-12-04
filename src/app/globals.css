@@ -64,11 +64,6 @@
   }
 }
 
-/* =========================================================
-   BACKGROUND GRID
-   ========================================================= */
-
-/* Fixed square-grid background */
 body::before {
   content: "";
 
@@ -101,7 +96,6 @@ body::before {
     );
 }
 
-/* Small "+" marks at every grid intersection */
 body::after {
   content: "";
 
@@ -134,10 +128,6 @@ body::after {
     calc(var(--grid-cell) / -2);
 }
 
-/* =========================================================
-   MOBILE
-   ========================================================= */
-
 @media (max-width: 640px) {
   :root {
     --grid-cell: 30vw;
@@ -151,21 +141,15 @@ body::after {
   }
 }
 
-/* =========================================================
-   SCROLLBAR
-   ========================================================= */
-
 html {
   scroll-behavior: smooth;
 
-  /* Firefox */
   scrollbar-width: thin;
   scrollbar-color:
     var(--scrollbar-thumb)
     var(--background);
 }
 
-/* Webkit (Chrome, Edge, Safari) */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -183,10 +167,6 @@ html {
   background: var(--scrollbar-thumb-hover);
 }
 
-/* =========================================================
-   SELECTION
-   ========================================================= */
-
 ::selection {
   background: color-mix(
     in srgb,
@@ -195,18 +175,10 @@ html {
   );
 }
 
-/* =========================================================
-   PAGE CONTAINER
-   ========================================================= */
-
 .page {
   width: min(100% - 40px, 1400px);
   margin-inline: auto;
 }
-
-/* =========================================================
-   REDUCED MOTION
-   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   *,

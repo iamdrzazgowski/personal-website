@@ -47,7 +47,6 @@ export default function Hero() {
 
                 <div className='flex flex-wrap items-center gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground'>
                     {links.map((link) => {
-                        // js-cache-property-access: evaluate once instead of twice per link.
                         const isExternal = link.href.startsWith('http');
                         return (
                             <a
