@@ -73,7 +73,7 @@ body::before {
   z-index: -1;
   pointer-events: none;
 
-  animation: intro-grid-in 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: intro-grid-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
 
   background-image:
     repeating-linear-gradient(
@@ -107,7 +107,7 @@ body::after {
   z-index: -1;
   pointer-events: none;
 
-  animation: intro-grid-in 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  animation: intro-grid-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
 
   background-color: color-mix(
     in srgb,
@@ -185,6 +185,93 @@ html {
 }
 
 /* =========================================================
+   INTRO OVERLAY
+   ========================================================= */
+
+@keyframes intro-panel-left {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes intro-panel-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes intro-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-content-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+.page-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-intro__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: var(--background);
+  animation: intro-panel-left 0.75s cubic-bezier(0.76, 0, 0.24, 1) 0.3s both;
+}
+
+.page-intro__panel--left {
+  left: 0;
+}
+
+.page-intro__panel--right {
+  right: 0;
+  animation-name: intro-panel-right;
+}
+
+.page-intro__content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.5rem;
+
+  color: var(--foreground);
+  text-align: center;
+
+  animation:
+    intro-content-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both,
+    intro-content-out 0.24s ease 0.3s forwards;
+}
+
+.page-intro__label {
+  white-space: nowrap;
+}
+
+/* =========================================================
    PAGE ENTRANCE
    ========================================================= */
 
@@ -231,11 +318,11 @@ html {
 }
 
 .utility-bar {
-  animation: intro-bar-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  animation: intro-bar-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
 }
 
 .hero-meta {
-  animation: intro-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  animation: intro-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
 }
 
 .hero-line {
@@ -252,15 +339,15 @@ html {
 }
 
 .hero-line:nth-child(1) > span {
-  animation-delay: 0.18s;
+  animation-delay: 0.42s;
 }
 
 .hero-line:nth-child(2) > span {
-  animation-delay: 0.3s;
+  animation-delay: 0.54s;
 }
 
 .hero-copy {
-  animation: intro-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+  animation: intro-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.72s both;
 }
 
 .hero-link {

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist_Mono, Space_Grotesk } from 'next/font/google';
+import PageIntro from '@/components/page-intro';
 import './globals.css';
 
 const spaceGrotesk = Space_Grotesk({
@@ -38,6 +39,7 @@ export default function RootLayout({
                 />
             </head>
             <body className='font-sans antialiased bg-background text-foreground'>
+                <PageIntro />
                 {children}
             </body>
         </html>

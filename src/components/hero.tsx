@@ -37,7 +37,7 @@ export default function Hero() {
                                 }
                                 className='hero-link inline-block transition-colors duration-200 hover:text-foreground'
                                 style={{
-                                    animationDelay: `${0.68 + i * 0.07}s`,
+                                    animationDelay: `${0.88 + i * 0.07}s`,
                                 }}>
                                 [{` ${link.label.toUpperCase()} `}]
                             </a>
